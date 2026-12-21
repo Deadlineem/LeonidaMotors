@@ -1,0 +1,39 @@
+﻿AUTOVice + Odometer - credits and licenses
+==========================================
+
+Credits
+-------
+Concessionaria.asi and Odometro.asi (ViceHook plugins)
+- Game bank and wallet: addresses, signatures and the inventory walk come from Kerosene (ACDevkit and
+  contributors, MIT; licenses\LICENSE-Kerosene.txt), which credits KillianG/gta6-mod-sdk (MIT) and
+  letilav0/VISE (MIT). Bank transaction: as in VIper (viper-community, GPL-3.0) and
+  "worldsmith by worldsmithh" (GPL-3.0-or-later).
+- Car model keys (MurmurHash3) and model names: Kerosene (MIT).
+- List of cars the game lets you keep in a garage: Save Garage (github.com/NotHGM/save-garage, GPL-3.0).
+- Engine life (motores.txt): estimated from the real car behind each model (real car list: gtabase.com).
+  Store prices: approximate average price of the real car in US dollars.
+
+ViceHook.dll and the ViceHook SDK
+- Ethan Aldrich, MIT license (licenses\LICENSE-ViceHook.txt).
+
+larp_phone_web.dll (the phone)
+- Fork of github.com/aaddrruuss/larp-phone-mod (GPL-3.0), a port of ReVIctory's phone_yt. Base: commit 4406d43.
+  The fork adds the apps (AUTOVice and others), store orders to the plugin, gamepad support in apps and
+  reloading the icons when a save loads. License: GPL-3.0 (licenses\LICENSE-GPL-3.0.txt).
+  Source: codigo-fonte_source-code\celular\
+  Build: cargo build --release --locked --no-default-features --features phone
+
+carrega-vicehook.dll
+- Loader made for these mods: loads ViceHook after WorldSmith (if you use it) has hooked the game, so both
+  work together. Source: codigo-fonte_source-code\carregador\
+
+Car photos (optional, downloaded by DOWNLOAD-PHOTOS.cmd to your PC)
+- GTA VI images, (c) Rockstar Games / Take-Two, published by the GTA Wiki (gta.wiki). Not included in the package.
+  The page and uploader of each photo are listed in concessionaria\fotos\CREDITOS.txt in the game folder.
+
+Source code
+- Parts of this package come from GPL-3.0 projects, so the source code is included in codigo-fonte_source-code\.
+  The plugins build with codigo-fonte_source-code\plugin\compilar.bat (Visual Studio Build Tools with C++).
+  The source code comments are in Portuguese.
+
+GTA VI and everything from the game belong to Rockstar Games / Take-Two. This mod is not official.

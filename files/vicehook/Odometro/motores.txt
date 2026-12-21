@@ -1,0 +1,361 @@
+; Odometro.asi - vida util do motor de cada modelo (km), pelo carro real que inspirou o carro do jogo
+; (lista de carros reais: gtabase.com; nomes dos modelos: lista do Kerosene). Os km sao estimativas pela
+; fama do motor real; mude o que quiser e aperte Insert. 0 = sem motor / sem desgaste.
+; nome_do_modelo  km   ; carro real
+
+; ---- Super
+emerus               150000  ; Progen Emerus = McLaren Senna (V8 4.0 biturbo de pista)
+furia                400000  ; Piccia Furia = Pininfarina Battista (eletrico: vida da bateria)
+tempesta             200000  ; Pegassi Tempesta = Lamborghini Huracan (V10 5.2)
+thrax                150000  ; Truffade Thrax = Bugatti Divo (W16 8.0 quadriturbo)
+vitello              150000  ; Pegassi Vitello = Lamborghini Aventador (V12 6.5)
+zorrusso             200000  ; Granforma Zorrusso = Italdesign Zerouno (V10 Lamborghini)
+
+; ---- Sports
+banshee              250000  ; Bravado Banshee = Dodge Viper (V10 8.0)
+carbonizzare         200000  ; Grotti Carbonizzare = Ferrari 458/612 e Nissan GT-R
+comet7               300000  ; Pfister Comet S2 = Porsche 911 Turbo S (boxer 6 biturbo)
+cometretro           250000  ; Pfister Comet '88 = Porsche 911 Turbo 930
+coquette             350000  ; Invetero Coquette = Chevrolet Corvette C7 (V8 LT1)
+coquette4            350000  ; Invetero Coquette D10 = Chevrolet Corvette C8 (V8 LT2)
+elegy                300000  ; Annis Elegy '90 = Nissan Skyline GT-R R32 (RB26)
+growler              300000  ; Pfister Growler = Porsche 718 Cayman
+italirsx             180000  ; Grotti Itali RSX = Ferrari SF90 Stradale (V8 hibrido)
+jugular              250000  ; Ocelot Jugular = Jaguar XE SV Project 8 (V8 compressor)
+neon                 500000  ; Pfister Neon = Porsche Taycan (eletrico: vida da bateria)
+
+; ---- Sports Classics
+cheetah2             150000  ; Grotti Cheetah '95 = Ferrari Testarossa (boxer 12)
+coquette2            250000  ; Invetero Coquette '64 = Chevrolet Corvette C2 (V8 327)
+devanity             250000  ; Albany DeVanity '59 = Cadillac Coupe de Ville 1959 (V8 390)
+impaler6             350000  ; Declasse Impaler ('80 / SZ '95) = Chevrolet Impala (V8 small-block)
+infernus2            150000  ; Pegassi Infernus '96 = Lamborghini Diablo (V12)
+lasso                450000  ; Willard Lasso '90 = Buick Reatta (V6 3800, muito duravel)
+mambagt              200000  ; Declasse Mamba GT '64 = Shelby Daytona Coupe (V8 289 de corrida)
+manana               300000  ; Albany Manana '77 = Buick LeSabre / Cadillac Eldorado
+parkland             300000  ; Declasse Parkland '71 = Buick Estate (V8 455)
+sentinelclassic2     350000  ; Ubermacht Sentinel '85 = BMW Serie 3 E30
+stanier55            200000  ; Vapid Stanier '55 = Ford Fairlane 1956
+sungrazer            250000  ; Sirius Sungrazer '61 = Mercury Comet 1961 (6 em linha)
+woodland             250000  ; Schyster Woodland '85 = Chrysler LeBaron Town & Country
+wymankitcar          200000  ; Reynolds Kit Car = Kellison J4 (V8 small-block)
+
+; ---- Muscle
+buccaneer            250000  ; Albany Buccaneer '65 = Ford Fairlane / Buick Riviera
+chino                250000  ; Dundreary Chino '65 = Lincoln Continental 1965 (V8 430)
+deviant              250000  ; Schyster Deviant '72 = AMC Javelin 1972
+dominator            400000  ; Vapid Dominator = Ford Mustang 2005 (V8 4.6)
+dominator9           400000  ; Vapid Dominator GT = Ford Mustang 2018-2023 (V8 Coyote 5.0)
+dominatorclassic     200000  ; Vapid Dominator '65 = Ford Mustang 1a geracao (V8 289)
+gauntlet4            250000  ; Bravado Gauntlet Hellfire = Dodge Challenger SRT Demon (V8 6.2 compressor)
+gauntlet5            200000  ; Bravado Gauntlet Custom '69 = Dodge Challenger 1a geracao
+phoenix              250000  ; Imponte Phoenix '77 = Pontiac Firebird / Camaro 2a geracao
+ruiner               250000  ; Imponte Ruiner '82 = Pontiac Trans Am / Camaro 3a geracao
+stallion             200000  ; Classique Stallion '68 = Oldsmobile Cutlass / Plymouth Hemi Cuda
+transgressor         250000  ; Sirius Transgressor '67 = Mercury Cougar 1970
+tulip                250000  ; Declasse Tulip '72 = Chevrolet Chevelle Malibu 1972
+tulip2               300000  ; Declasse Tulip M-100 '78 = Chevrolet Malibu 4a geracao
+vamos                250000  ; Declasse Vamos '74 = Chevrolet Nova
+
+; ---- Coupes & Sedans
+akane                300000  ; Declasse Akane = Chevrolet Sonic
+animus               250000  ; Obey Animus = Audi RS7 (V8 4.0 biturbo)
+arcturus             450000  ; Dundreary Arcturus '93 = Lincoln Mark VIII (V8 4.6 Modular)
+asterope2            500000  ; Karin Asterope GZ = Toyota Camry XV30
+blista2              350000  ; Dinka Blista '85 = Honda CRX 1a geracao
+bogan                250000  ; Bravado Bogan = Chrysler Sebring 2a geracao (V6 2.7 fragil)
+buffalo              400000  ; Bravado Buffalo '07 = Dodge Charger 2007 (V8 HEMI)
+buffalo6             400000  ; Bravado Buffalo '19 = Dodge Charger 2015+
+chavosxs             450000  ; Dinka Chavos XS = Honda Accord 10a geracao (1.5 turbo)
+cypher               250000  ; Ubermacht Cypher = BMW M2 (6 em linha biturbo S55)
+dominator7           300000  ; Vapid Dominator (ASP/GT) = Ford Mustang
+drafter              280000  ; Obey 8F Drafter = Audi RS5 (V6 2.9 biturbo)
+emperor              350000  ; Albany Emperor '85 = Cadillac Sedan de Ville / Brougham (V8)
+feroci               600000  ; Karin Feroci '98 = Lexus GS 300 (6 em linha 2JZ, lendario)
+fr36                 400000  ; Fathom FR36 = Infiniti G35 (V6 VQ35)
+futo                 350000  ; Karin Futo '85 = Toyota AE86 (4A-GE)
+greta                300000  ; BF Greta = Volkswagen Jetta (1.4 TSI)
+grouse               350000  ; Willard Grouse '92 = Buick Skylark 6a geracao
+hermes               150000  ; Albany Hermes '50 = Mercury Eight 1949 (V8 flathead)
+hustler              120000  ; Vapid Hustler '32 = Ford Coupe 1932 (V8 flathead)
+impaler5             400000  ; Declasse Impaler = Chevrolet Impala
+intruder             400000  ; Karin Intruder = Infiniti Q45 (V8 4.5)
+jubilee              300000  ; Buckingham Jubilee = Rolls-Royce Cullinan (V12 6.75)
+lowline              400000  ; Vapid Lowline = Ford Taurus 2013-2019 (V6 3.5)
+meritlx              350000  ; Declasse Merit LX (sem carro real no gtabase: estimado)
+paragon              250000  ; Ascot Paragon = Bentley Continental GT (W12)
+penumbra             300000  ; Maibatsu Penumbra = Mitsubishi Eclipse / Audi TT
+penumbraff           300000  ; Maibatsu Penumbra FF '97 = Mitsubishi Eclipse 2a geracao (4G63)
+pmp700               400000  ; Schyster PMP 700 = Chrysler 300 2a geracao
+primo                450000  ; Albany Primo = Pontiac Bonneville (V6 3800)
+raiden               500000  ; Coil Raiden = Tesla Model S (eletrico: vida da bateria)
+schafter3            250000  ; Benefactor Schafter V12 = Brabus E V12
+schafters            350000  ; Benefactor Schafter S = Mercedes-Benz Classe C W205
+schutzen             400000  ; Benefactor Schutzen = Vision Mercedes-Maybach 6 (eletrico)
+slamvan              200000  ; Vapid Slamvan '56 = Ford F-Series anos 50 (rat rod)
+stanier              550000  ; Vapid Stanier '98 = Ford Crown Victoria (V8 4.6, taxi/policia roda 500 mil+)
+stanierg2            550000  ; Vapid Stanier G2 = Ford Crown Victoria 2008
+sugoi                350000  ; Dinka Sugoi = Honda Civic Type R FK8 (2.0 turbo)
+sultan               300000  ; Emperor Sultan = Lexus IS / Lancer Evo VI / Impreza
+tailgater2           300000  ; Obey Tailgater S = Audi RS3 (5 cilindros 2.5 turbo)
+vectre               450000  ; Emperor Vectre = Lexus RC F (V8 5.0)
+vigero3              400000  ; Declasse Vigero ZX = Chevrolet Camaro 6a geracao
+vstr                 300000  ; Albany V-STR = Cadillac CTS-V (V8 LT4 compressor)
+willard              350000  ; Willard Transient = Buick Regal 6a geracao (estimado)
+windsor2             300000  ; Buckingham Windsor Drop = Rolls-Royce Dawn (V12)
+zion2                200000  ; Ubermacht Apoc = BMW M6 E63 (V10 S85, bronzinas frageis)
+
+; ---- SUVs & Pickups
+aleutian             400000  ; Vapid Aleutian = Ford Expedition 4a geracao (3.5 EcoBoost)
+allander             500000  ; Karin Allander = Toyota RAV4 5a geracao
+astron               300000  ; Pfister Astron = Porsche Macan
+baller2              250000  ; Gallivanter Baller = Range Rover L405
+baller8              250000  ; Gallivanter Baller ST-D = Range Rover L460
+bison                450000  ; Bravado Bison = Dodge Ram 4a geracao (V8 HEMI 5.7)
+bison1800            450000  ; Bravado Bison 1800 = Ram 1500 DT
+bison3800            800000  ; Bravado Bison 3800 = RAM 3500 (diesel Cummins)
+bison900             450000  ; Bravado Bison 900 '95 = Dodge Ram 2a geracao
+bobcatxl             400000  ; Declasse Bobcat XL '84 = Chevrolet C/K 3a geracao (V8 350)
+caracara4x4          350000  ; Vapid Caracara 4x4 = Ford F-150 Raptor 2a geracao
+cavalcade3           350000  ; Albany Cavalcade XL = Cadillac Escalade-V 2023
+contender            500000  ; Karin Contender = Toyota Tundra / Ford F-150
+crawler              300000  ; Canis Crawler '82 = Jeep Scrambler CJ-8 (6 em linha 258)
+declasse500          200000  ; Declasse Bobcat 500 '55 (sem carro real no gtabase: estimado)
+dorado               400000  ; Bravado Dorado = Dodge Durango 1a geracao
+dubsta               400000  ; Benefactor Dubsta = Mercedes-Benz Classe G
+ganado               250000  ; Vapid Ganado '70 = Ford Ranchero 1970
+granger              500000  ; Declasse Granger = Chevrolet Suburban 2007 (V8 5.3 Vortec)
+granger3600lx        500000  ; Declasse Granger 3600LX = Chevrolet Suburban 2015-2020
+gresleyxt            400000  ; Bravado Gresley XT = Dodge Durango 3a geracao
+hellion              500000  ; Annis Hellion '95 = Nissan Patrol Y61 / Jeep Cherokee XJ (4.0)
+kamacho              400000  ; Canis Kamacho = Jeep Crew Chief 715
+landstalker2         400000  ; Dundreary Landstalker XL = Lincoln Navigator 4a geracao
+montagne             400000  ; Vapid Montagne = Ford Explorer 6a geracao
+montagnepu           400000  ; Vapid Montagne Pickup = Ford Explorer Sport Trac
+montagnexl           400000  ; Vapid Montagne XL = Ford Explorer 2a geracao (V6 4.0)
+picador              300000  ; Declasse Picador '72 = Chevrolet El Camino (V8 350)
+rancher              400000  ; Declasse Rancher '86 = Chevrolet K5 Blazer (V8 350)
+rebel                600000  ; Karin Rebel '84 = Toyota Hilux (22R, lendario)
+reblagts             300000  ; Ubermacht Rebla GTS = BMW X5 4a geracao
+reclaimer            400000  ; Vapid Reclaimer = Ford Ranger T6
+reclaimerclassic     300000  ; Vapid Reclaimer '70 = Ford F-Series 6a geracao
+riata                400000  ; Vapid Riata (sem carro real no gtabase: estimado)
+riataclassic         250000  ; Vapid Riata '70 = Ford Bronco 1a geracao
+sandking_4dr         600000  ; Vapid Sandking XL = Ford Super Duty 3a geracao
+sandkingxt           600000  ; Vapid Sandking XT = Ford Super Duty 4a geracao
+toros                250000  ; Pegassi Toros = Lamborghini Urus (V8 4.0 biturbo)
+walton               350000  ; Declasse Walton '81 = Chevrolet S-10
+xls                  300000  ; Benefactor XLS = Mercedes GL / BMW X5
+yosemite             300000  ; Declasse Yosemite '67 = Chevrolet C10 1967
+yosemite1500         500000  ; Declasse Yosemite 1500 = Chevrolet Silverado 1a geracao (V8 5.3)
+
+; ---- Off-Road
+bandito              250000  ; BF Bandito '77 (sem carro real no gtabase: estimado)
+bfinjection4         150000  ; BF Injection '73 = VW Baja Bug (boxer a ar)
+bison4               150000  ; Bravado Bison 900 '95 Monster = Dodge Ram monster truck
+blast                 40000  ; Mer-Can Blast = Polaris Ranger (UTV)
+blazer4               30000  ; Nagasaki Street Blazer = Yamaha YFZ450 (quadriciclo)
+dominatorbuggy       200000  ; Vapid Dominator Buggy '67 = Ford Mustang 1967 levantado
+marshall             500000  ; Vapid Marshall = Ford Super Duty 4a geracao
+mesa                 400000  ; Canis Mesa = Jeep Wrangler 2023
+outlaw                30000  ; Mer-Can Outlaw = Can-Am Maverick X3 Turbo (UTV)
+swamp                100000  ; Bravado Swamp Blaster = Swamp Buggy de Palm Beach
+verus                 30000  ; Dinka Verus = Polaris Sportsman (quadriciclo)
+wastelander          200000  ; HVY Wastelander = Mongo (Velozes e Furiosos)
+
+; ---- Motorcycles & Bicycles
+alvinov1              80000  ; Principe Alvino V1 = Ducati Panigale V2
+aphid                 80000  ; Bravado Aphid (sem moto real no gtabase: estimado)
+avarus               150000  ; LCC Avarus = chopper
+bmx                       0  ; bicicleta/patinete/cadeira: sem motor
+carbonrs              70000  ; Nagasaki Carbon RS = Ducati 1199 / EBR 1190RS
+cliffhanger           50000  ; Western Cliffhanger '72 = Harley-Davidson XR-750 (de corrida)
+cruiser                   0  ; bicicleta/patinete/cadeira: sem motor
+crusher                   0  ; bicicleta/patinete/cadeira: sem motor
+double               120000  ; Dinka Double-T = Honda CBR
+eboost                    0  ; bicicleta/patinete/cadeira: sem motor
+enduro                60000  ; Dinka Enduro '72 = Honda XL350
+erode                     0  ; bicicleta/patinete/cadeira: sem motor
+esskey               100000  ; Principe Esskey = Ducati Scrambler
+fcr                  150000  ; Ubermacht FCR 1000 = BMW R100 (boxer)
+lectro                80000  ; Principe Lectro = Ducati Streetfighter
+lombike                   0  ; bicicleta/patinete/cadeira: sem motor
+manchez               40000  ; Maibatsu Manchez = KTM 500 (enduro)
+mobilityscooter           0  ; bicicleta/patinete/cadeira: sem motor
+nightblade2          150000  ; Western Nightblade = Harley-Davidson Night Rod
+nimbe                 50000  ; Nagasaki Nimbe = Yamaha BWs 125 (scooter)
+pulsebike                 0  ; bicicleta/patinete/cadeira: sem motor
+ragno                 60000  ; Taci Ragno = Vespa
+sanchez               30000  ; Maibatsu Sanchez = Yamaha YZ450F (motocross)
+scorcher                  0  ; bicicleta/patinete/cadeira: sem motor
+sfb1000              100000  ; Nagasaki SFB 1000 = Suzuki GSX-R1000
+sovereign107         200000  ; Western Sovereign 107 = Harley-Davidson Road King
+tribike                   0  ; bicicleta/patinete/cadeira: sem motor
+wheelchair                0  ; bicicleta/patinete/cadeira: sem motor
+zombieb              150000  ; Western Zombie Bobber = Harley-Davidson Fat Bob / Iron 883
+
+; ---- Emergency & Military
+ambulance            450000  ; Interstate Ambulance = Chevrolet Express 3500
+ambulance2           400000  ; Declasse Ambulance '90s
+apc                  300000  ; Hauners APC (blindado)
+brigade              300000  ; Hauners Brigade = BAE Caiman (MRAP)
+cargobob                  0  ; tanque/aeronave/barco: sem desgaste
+coastguard                0  ; tanque/aeronave/barco: sem desgaste
+crake                     0  ; tanque/aeronave/barco: sem desgaste
+firetruk2            500000  ; MTL Pumper = Pierce Arrow XT (bombeiros)
+lazer                     0  ; tanque/aeronave/barco: sem desgaste
+patriot3             400000  ; Mammoth Patriot '92 = Hummer H1 (diesel 6.5)
+polmav                    0  ; tanque/aeronave/barco: sem desgaste
+rhino                     0  ; tanque/aeronave/barco: sem desgaste
+ridgway              150000  ; Hauners Ridgway (caminhao militar 1942)
+riot                 400000  ; Brute Police Riot = Lenco BEAR
+stockade             600000  ; Interstate Stockade '99 = International 4700
+valkyrie                  0  ; tanque/aeronave/barco: sem desgaste
+
+; ---- Helicopters
+buzzard                   0  ; barco/aeronave/reboque/trem: sem desgaste
+maverick                  0  ; barco/aeronave/reboque/trem: sem desgaste
+seasparrow                0  ; barco/aeronave/reboque/trem: sem desgaste
+supervolito               0  ; barco/aeronave/reboque/trem: sem desgaste
+swift                     0  ; barco/aeronave/reboque/trem: sem desgaste
+volatus                   0  ; barco/aeronave/reboque/trem: sem desgaste
+
+; ---- Planes
+216cstreamer              0  ; barco/aeronave/reboque/trem: sem desgaste
+dodo                      0  ; barco/aeronave/reboque/trem: sem desgaste
+duster                    0  ; barco/aeronave/reboque/trem: sem desgaste
+duster2                   0  ; barco/aeronave/reboque/trem: sem desgaste
+dzy200                    0  ; barco/aeronave/reboque/trem: sem desgaste
+dzy80                     0  ; barco/aeronave/reboque/trem: sem desgaste
+jet                       0  ; barco/aeronave/reboque/trem: sem desgaste
+jet2                      0  ; barco/aeronave/reboque/trem: sem desgaste
+mallard                   0  ; barco/aeronave/reboque/trem: sem desgaste
+mammatus                  0  ; barco/aeronave/reboque/trem: sem desgaste
+nimbus                    0  ; barco/aeronave/reboque/trem: sem desgaste
+shamal                    0  ; barco/aeronave/reboque/trem: sem desgaste
+
+; ---- Boats
+airgator                  0  ; barco/aeronave/reboque/trem: sem desgaste
+azure                     0  ; barco/aeronave/reboque/trem: sem desgaste
+blade500                  0  ; barco/aeronave/reboque/trem: sem desgaste
+bombora                   0  ; barco/aeronave/reboque/trem: sem desgaste
+calder                    0  ; barco/aeronave/reboque/trem: sem desgaste
+clarion                   0  ; barco/aeronave/reboque/trem: sem desgaste
+cretacean                 0  ; barco/aeronave/reboque/trem: sem desgaste
+dibnah                    0  ; barco/aeronave/reboque/trem: sem desgaste
+dinghy                    0  ; barco/aeronave/reboque/trem: sem desgaste
+flatdeck                  0  ; barco/aeronave/reboque/trem: sem desgaste
+fortune                   0  ; barco/aeronave/reboque/trem: sem desgaste
+hemming                   0  ; barco/aeronave/reboque/trem: sem desgaste
+inflatableflamingo        0  ; barco/aeronave/reboque/trem: sem desgaste
+inflatabletowring         0  ; barco/aeronave/reboque/trem: sem desgaste
+kayak                     0  ; barco/aeronave/reboque/trem: sem desgaste
+lurepredator              0  ; barco/aeronave/reboque/trem: sem desgaste
+marquis                   0  ; barco/aeronave/reboque/trem: sem desgaste
+nepa                      0  ; barco/aeronave/reboque/trem: sem desgaste
+pontoon                   0  ; barco/aeronave/reboque/trem: sem desgaste
+rhode                     0  ; barco/aeronave/reboque/trem: sem desgaste
+seacab                    0  ; barco/aeronave/reboque/trem: sem desgaste
+seaenchantress            0  ; barco/aeronave/reboque/trem: sem desgaste
+seashark                  0  ; barco/aeronave/reboque/trem: sem desgaste
+sedna                     0  ; barco/aeronave/reboque/trem: sem desgaste
+shasa                     0  ; barco/aeronave/reboque/trem: sem desgaste
+skivvy                    0  ; barco/aeronave/reboque/trem: sem desgaste
+speeder700gt              0  ; barco/aeronave/reboque/trem: sem desgaste
+squalo                    0  ; barco/aeronave/reboque/trem: sem desgaste
+tao                       0  ; barco/aeronave/reboque/trem: sem desgaste
+torlan                    0  ; barco/aeronave/reboque/trem: sem desgaste
+yakuruna                  0  ; barco/aeronave/reboque/trem: sem desgaste
+
+; ---- Industrial & Utility
+airtug                    0  ; maquina/carrinho/reboque: sem desgaste
+baletrailer               0  ; maquina/carrinho/reboque: sem desgaste
+benson               600000  ; Interstate Benson '97 = International 4700
+biff                1500000  ; Cartright Biff = Kenworth T800 (diesel pesado)
+bulldozer                 0  ; maquina/carrinho/reboque: sem desgaste
+caddy                     0  ; maquina/carrinho/reboque: sem desgaste
+caddy2                    0  ; maquina/carrinho/reboque: sem desgaste
+crane                     0  ; maquina/carrinho/reboque: sem desgaste
+digger                    0  ; maquina/carrinho/reboque: sem desgaste
+dump                      0  ; maquina/carrinho/reboque: sem desgaste
+forklift                  0  ; maquina/carrinho/reboque: sem desgaste
+furrowtc2350              0  ; maquina/carrinho/reboque: sem desgaste
+golfcarthotrod            0  ; maquina/carrinho/reboque: sem desgaste
+graintrailer              0  ; maquina/carrinho/reboque: sem desgaste
+guardiantx2          500000  ; Vapid Guardian TX2 (estimado)
+hauler              1600000  ; Cartright Hauler = Freightliner / Kenworth (cavalo mecanico)
+iota                 500000  ; Maibatsu Iota = Isuzu Elf
+mb210                800000  ; JoBuilt MB2-10 = Freightliner M2
+muckspreader              0  ; maquina/carrinho/reboque: sem desgaste
+mule                 500000  ; Maibatsu Mule = Mitsubishi Fuso Canter
+packer              1500000  ; MTL Packer = International 9000
+phantom3            1200000  ; JoBuilt Phantom Custom '81 = GMC General 1984
+ripley                    0  ; maquina/carrinho/reboque: sem desgaste
+rubble              1200000  ; JoBuilt Rubble = Peterbilt 359
+sprayer                   0  ; maquina/carrinho/reboque: sem desgaste
+spreader                  0  ; maquina/carrinho/reboque: sem desgaste
+telehandler               0  ; maquina/carrinho/reboque: sem desgaste
+tiptruck             600000  ; Caminhao basculante (estimado)
+towtruck             600000  ; Vapid Tow Truck = International S-Series
+tractor2                  0  ; maquina/carrinho/reboque: sem desgaste
+
+; ---- Vans & Buses
+airbus               800000  ; Whiffler Airport Bus (onibus a diesel)
+boxville             500000  ; Brute Boxville = GMC Step Van
+burrito              450000  ; Declasse Burrito '98 = Chevrolet Express
+bus2                1000000  ; Whiffler Bus = New Flyer Xcelsior (onibus urbano diesel)
+bus2_dmg            1000000  ; Whiffler Bus (batido)
+bus2_frag           1000000  ; Whiffler Bus
+coach               1500000  ; Whiffler Dashound = MCI (onibus rodoviario Greyhound)
+journey              250000  ; Osprey Journey '78 = Fleetwood Pace Arrow (motorhome, V8 454)
+minivan              400000  ; Bravado Sojourn / Minivan = Dodge Grand Caravan (V6 3.6)
+moocher              250000  ; Willard Moocher '83 = Fleetwood Southwind (motorhome)
+rentalbus            450000  ; Declasse Rental Bus = Chevrolet Express
+rumpo                450000  ; Vapid Rumpo = Chevrolet Express / GMC Savana
+shifter              400000  ; Vapid Shifter = Ford Transit Cargo 4a geracao
+shuttle              400000  ; Vapid Shuttle = Ford Transit 4a geracao
+speedo               450000  ; Vapid Speedo = Ford E-Series
+spritz               500000  ; Benefactor Spritz = Mercedes-Benz Sprinter 2a geracao (diesel)
+taco                 400000  ; Brute Taco Van (estimado)
+trotter              300000  ; Willard Trotter '95 = Rexhall Rose Air (motorhome)
+vivanite             500000  ; Karin Vivanite = Toyota Sienna (hibrido)
+voyager              400000  ; Minivan Chrysler (estimado)
+youga2               300000  ; Bravado Youga '74 = Ford Econoline 2a geracao
+yougaxl              350000  ; Bravado Youga XL '79 = Dodge Ram Van 2a geracao
+
+; ---- Trailers & Trains
+airmule                   0  ; barco/aeronave/reboque/trem: sem desgaste
+freight                   0  ; barco/aeronave/reboque/trem: sem desgaste
+freightcar                0  ; barco/aeronave/reboque/trem: sem desgaste
+freightgrain              0  ; barco/aeronave/reboque/trem: sem desgaste
+freighttrailer            0  ; barco/aeronave/reboque/trem: sem desgaste
+metromule                 0  ; barco/aeronave/reboque/trem: sem desgaste
+metrotrain2               0  ; barco/aeronave/reboque/trem: sem desgaste
+quadtrailer               0  ; barco/aeronave/reboque/trem: sem desgaste
+tankercar                 0  ; barco/aeronave/reboque/trem: sem desgaste
+traileradvert             0  ; barco/aeronave/reboque/trem: sem desgaste
+trailerbaggage1           0  ; barco/aeronave/reboque/trem: sem desgaste
+trailerbaggage2           0  ; barco/aeronave/reboque/trem: sem desgaste
+trailerboats1             0  ; barco/aeronave/reboque/trem: sem desgaste
+trailerboats2             0  ; barco/aeronave/reboque/trem: sem desgaste
+trailerboats3             0  ; barco/aeronave/reboque/trem: sem desgaste
+trailerboats4             0  ; barco/aeronave/reboque/trem: sem desgaste
+trailerboats5             0  ; barco/aeronave/reboque/trem: sem desgaste
+trailerbox                0  ; barco/aeronave/reboque/trem: sem desgaste
+trailercar                0  ; barco/aeronave/reboque/trem: sem desgaste
+trailerfood               0  ; barco/aeronave/reboque/trem: sem desgaste
+trailerfuel               0  ; barco/aeronave/reboque/trem: sem desgaste
+trailergenerator          0  ; barco/aeronave/reboque/trem: sem desgaste
+trailergooseneck          0  ; barco/aeronave/reboque/trem: sem desgaste
+trailerjetfuel            0  ; barco/aeronave/reboque/trem: sem desgaste
+trailerlivestock          0  ; barco/aeronave/reboque/trem: sem desgaste
+trailermotorbike          0  ; barco/aeronave/reboque/trem: sem desgaste
+trailers                  0  ; barco/aeronave/reboque/trem: sem desgaste
+trailersmall              0  ; barco/aeronave/reboque/trem: sem desgaste
+trailersmoker             0  ; barco/aeronave/reboque/trem: sem desgaste
+trailertip                0  ; barco/aeronave/reboque/trem: sem desgaste
+traileruld1               0  ; barco/aeronave/reboque/trem: sem desgaste
+traileruld2               0  ; barco/aeronave/reboque/trem: sem desgaste
+trailerwyman              0  ; barco/aeronave/reboque/trem: sem desgaste
+train                     0  ; barco/aeronave/reboque/trem: sem desgaste
+traincar2                 0  ; barco/aeronave/reboque/trem: sem desgaste

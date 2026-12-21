@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250">
+  <!-- AUTOVice: sol com faixas, palmeira e esportivo laranja (redesenho do logo do usuario) -->
+  <defs>
+    <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7a12"/><stop offset="1" stop-color="#ffb466"/>
+    </linearGradient>
+    <linearGradient id="faixa" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb466" stop-opacity="0"/><stop offset=".55" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ff8a24"/>
+    </linearGradient>
+    <linearGradient id="lata" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8a1f"/><stop offset="1" stop-color="#e85a0c"/>
+    </linearGradient>
+    <mask id="cortes">
+      <rect width="440" height="250" fill="#fff"/>
+      <g fill="#000"><rect x="0" y="104" width="262" height="6"/><rect x="0" y="122" width="262" height="6"/><rect x="0" y="140" width="262" height="6"/><rect x="0" y="158" width="262" height="6"/><rect x="0" y="176" width="262" height="6"/></g>
+    </mask>
+    <clipPath id="acima"><rect width="440" height="196"/></clipPath>
+  </defs>
+  <g clip-path="url(#acima)">
+    <circle cx="262" cy="128" r="96" fill="url(#sol)" mask="url(#cortes)"/>
+    <g fill="url(#faixa)">
+      <rect x="70" y="110" width="128" height="12" rx="2"/><rect x="92" y="128" width="102" height="12" rx="2"/>
+      <rect x="58" y="146" width="132" height="12" rx="2"/><rect x="104" y="164" width="88" height="12" rx="2"/>
+      <rect x="80" y="182" width="112" height="12" rx="2"/>
+    </g>
+  </g>
+  <!-- palmeira -->
+  <g fill="#1d1d1f">
+    <path d="M318 150 C322 118 330 86 344 58 L349 60 C337 88 330 120 325 151 Z"/>
+    <path d="M346 58 C330 46 312 46 296 56 C314 50 330 54 344 62 Z"/>
+    <path d="M346 58 C336 40 320 32 302 34 C320 40 334 48 343 61 Z"/>
+    <path d="M347 57 C350 38 362 26 378 22 C366 32 356 44 350 60 Z"/>
+    <path d="M348 58 C364 44 384 42 400 50 C382 48 366 52 351 62 Z"/>
+    <path d="M348 59 C368 60 384 70 392 86 C380 74 364 66 349 63 Z"/>
+    <path d="M346 60 C334 70 326 84 324 98 C330 84 338 72 349 63 Z"/>
+  </g>
+  <!-- sombra e chao -->
+  <ellipse cx="226" cy="226" rx="200" ry="7" fill="#000" opacity=".18"/>
+  <rect x="40" y="229" width="372" height="4" rx="2" fill="#1d1d1f"/>
+  <!-- carro -->
+  <path fill="url(#lata)" d="M24 210 L18 188 Q18 177 31 174 L54 170 C94 161 132 146 172 140 C200 136 232 136 252 140 C282 146 318 164 344 176 C376 184 404 188 420 194 Q433 199 430 209 L424 214 L392 216 A36 36 0 0 0 318 216 L148 216 A36 36 0 0 0 74 216 Z"/>
+  <path fill="#1d1d1f" d="M150 168 C176 152 204 144 232 143 L254 145 C276 151 298 162 316 172 C262 168 200 166 150 168 Z"/>
+  <path fill="url(#lata)" d="M236 143 L243 143 L240 168 L233 168 Z"/>
+  <path fill="#1d1d1f" d="M160 205 C196 189 240 183 286 185 C256 191 226 199 202 211 C186 210 172 208 160 205 Z"/>
+  <path fill="none" stroke="#ffd2a6" stroke-width="3" stroke-linecap="round" opacity=".85" d="M86 178 C150 174 262 174 338 178"/>
+  <path fill="#c94a08" d="M74 216 A36 36 0 0 1 148 216 L144 216 A32 32 0 0 0 78 216 Z M318 216 A36 36 0 0 1 392 216 L388 216 A32 32 0 0 0 322 216 Z"/>
+  <path fill="#1d1d1f" d="M300 166 L314 162 L320 172 L306 174 Z"/>
+  <path stroke="#1d1d1f" stroke-width="5" stroke-linecap="round" d="M402 193 L424 200"/>
+  <path fill="#1d1d1f" d="M20 186 L44 182 L44 190 L20 194 Z"/>
+  <path fill="#1d1d1f" d="M30 174 L60 168 L58 164 L30 169 Z"/>
+  <g>
+    <circle cx="111" cy="212" r="28" fill="#1d1d1f"/><circle cx="111" cy="212" r="18" fill="#8e9096"/><circle cx="111" cy="212" r="7" fill="#2a2b2e"/>
+    <circle cx="355" cy="212" r="28" fill="#1d1d1f"/><circle cx="355" cy="212" r="18" fill="#8e9096"/><circle cx="355" cy="212" r="7" fill="#2a2b2e"/>
+  </g>
+</svg>

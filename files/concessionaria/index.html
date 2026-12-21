@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Leonida Motors</title>
+<style>
+  :root {
+    --fundo: #120a14;
+    --fundo2: #1a0f1c;
+    --cartao: #211326;
+    --cartao2: #2a1930;
+    --texto: #fdf2f8;
+    --texto2: #e6c9dd;
+    --suave: #b48aac;
+    --claro: #7a5a78;
+    --linha: #3a2240;
+    --linha2: #4a2c52;
+    --rosa: #ff2e88;
+    --rosa2: #e01a6f;
+    --rosa-suave: rgba(255,46,136,.16);
+    --coral: #ff7a59;
+    --teal: #2ee6c8;
+    --amarelo: #ffd166;
+    --verde: #2ee6a8;
+    --vermelho: #ff5a6e;
+    --escuro: #120a14;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--fundo); color: var(--texto); }
+  body {
+    font: 14px/1.35 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; user-select: none; overflow-x: hidden;
+  }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; text-align: left; }
+  ::-webkit-scrollbar { width: 0; height: 0; }
+  .icone { width: 18px; height: 18px; flex: none; }
+
+  .topo { position: sticky; top: 0; z-index: 10; background: linear-gradient(180deg, var(--fundo2), rgba(26,15,28,.94)); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--linha), 0 8px 24px rgba(0,0,0,.4); }
+  .topo .linha1 { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 8px; }
+  .logo { display: flex; align-items: center; gap: 8px; }
+  .logo .selo { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(150deg, var(--coral), var(--rosa2)); display: grid; place-items: center; box-shadow: 0 3px 8px rgba(255,46,136,.4); }
+  .logo .marca-img { width: 64px; height: 36px; display: block; }
+  .logo .nome { font: 900 22px/1 "Segoe UI Black", "Segoe UI", sans-serif; letter-spacing: -.4px; color: var(--texto); }
+  .logo .nome em { font-style: italic; color: var(--rosa); }
+  .logo small { display: block; font-size: 10.5px; color: var(--suave); font-weight: 600; letter-spacing: .2px; margin-top: 2px; }
+  .redondo { position: relative; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--cartao); color: var(--texto2); }
+  .busca { display: flex; align-items: center; gap: 8px; margin: 0 16px; background: var(--cartao); border-radius: 12px; padding: 0 12px; height: 40px; border: 1px solid var(--linha); }
+  .busca:focus-within { border-color: var(--rosa); background: var(--cartao2); }
+  .busca input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--texto); font: inherit; font-size: 14.5px; }
+  .busca input::placeholder { color: var(--claro); }
+
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px 4px; }
+  .chips button { flex: none; height: 32px; padding: 0 13px; border-radius: 16px; background: var(--cartao); border: 1px solid var(--linha); color: var(--texto2); font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .chips button.on { background: var(--rosa); border-color: var(--rosa); color: #fff; }
+
+  .barra { display: flex; align-items: center; gap: 8px; padding: 10px 16px 4px; }
+  .barra .total { font-weight: 800; font-size: 15px; }
+  .barra .total small { display: block; font-weight: 600; font-size: 11px; color: var(--suave); }
+  .barra .ordem { margin-left: auto; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 9px; background: var(--cartao); border: 1px solid var(--linha); font-size: 12.5px; font-weight: 700; white-space: nowrap; color: var(--texto2); }
+  .barra .ordem i { width: 18px; height: 18px; border-radius: 5px; background: var(--rosa); display: grid; place-items: center; }
+
+  .grade { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 10px 16px 16px; }
+  .card { background: var(--cartao); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.35); position: relative; cursor: pointer; border: 1px solid var(--linha); transition: transform .12s, box-shadow .15s, border-color .15s; }
+  .card:hover { border-color: var(--rosa); box-shadow: 0 0 0 1px var(--rosa), 0 8px 24px rgba(255,46,136,.22); }
+  .card.foco { border-color: var(--rosa); box-shadow: 0 0 0 2px var(--rosa), 0 8px 24px rgba(255,46,136,.32); transform: translateY(-1px); }
+  .foto { position: relative; aspect-ratio: 16 / 9; background: #160b18; overflow: hidden; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .desenho { width: 100%; height: 100%; display: grid; place-items: center; background: radial-gradient(120% 90% at 50% 100%, #3a2050 0%, #1c0f22 60%, #120a14 100%); }
+  .desenho svg { width: 86%; }
+  .selo-km { position: absolute; left: 8px; top: 8px; height: 20px; padding: 0 7px; border-radius: 6px; background: rgba(18,10,20,.85); color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: .4px; display: flex; align-items: center; border: 1px solid var(--linha2); }
+  .destaque { position: absolute; left: 8px; bottom: 8px; height: 20px; padding: 0 8px; border-radius: 10px; background: var(--amarelo); color: #3b2600; font-size: 10px; font-weight: 800; letter-spacing: .4px; display: flex; align-items: center; gap: 3px; }
+  .corpo { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+  .marca-cl { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+  .marca-cl b { font-style: italic; font-weight: 800; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--texto2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .marca-cl span { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--claro); white-space: nowrap; }
+  .modelo { font: 800 17px/1.2 "Segoe UI Variable Display", "Segoe UI", sans-serif; text-transform: uppercase; letter-spacing: .2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--texto); }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 8px; }
+  .st .rot { display: flex; justify-content: space-between; align-items: baseline; font-size: 9.5px; font-weight: 800; letter-spacing: .5px; color: var(--claro); }
+  .st .rot b { font-size: 12px; color: var(--texto); letter-spacing: 0; }
+  .barrinha { height: 4px; border-radius: 2px; background: var(--linha); margin-top: 3px; overflow: hidden; }
+  .barrinha i { display: block; height: 100%; border-radius: 2px; background: var(--rosa); }
+  .pe { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 9px; }
+  .local { display: flex; align-items: center; gap: 3px; font-size: 10.5px; color: var(--suave); font-weight: 600; }
+  .etq { font-size: 10px; font-weight: 800; padding: 3px 6px; border-radius: 6px; white-space: nowrap; }
+  .mercado { border: 1px solid var(--linha); border-radius: 14px; padding: 12px; margin-top: 12px; background: var(--fundo2); }
+  .mercado .topo2 { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .mercado .topo2 span { font-size: 12px; color: var(--suave); font-weight: 600; }
+  .mercado .topo2 b { font-size: 15px; }
+  .regua-rot { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--claro); font-weight: 700; margin: 0 2px; }
+  .limite { background: rgba(255,90,110,.12); color: #ff9aa6; border: 1px solid rgba(255,90,110,.3); border-radius: 12px; padding: 11px 12px; font-size: 13px; margin-top: 12px; display: flex; gap: 8px; }
+  .botao:disabled { background: var(--linha); color: var(--claro); box-shadow: none; cursor: default; }
+  .preco { color: var(--rosa); font: 800 20px/1 "Segoe UI Variable Display", "Segoe UI", sans-serif; }
+  .vazio { text-align: center; color: var(--suave); padding: 48px 20px; }
+  .vazio b { display: block; color: var(--texto); font-size: 15px; margin-bottom: 4px; }
+  .creditos { color: var(--claro); font-size: 10.5px; text-align: center; padding: 6px 20px 22px; }
+
+  #anuncio { display: none; padding-bottom: 92px; background: var(--fundo); min-height: 100vh; }
+  body.det #lista { display: none; }
+  body.det #anuncio { display: block; }
+  .heroi { position: relative; aspect-ratio: 16 / 10; background: #160b18; }
+  .heroi img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .heroi .topobotoes { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; justify-content: space-between; }
+  .heroi .topobotoes button { width: 38px; height: 38px; border-radius: 50%; background: rgba(33,19,38,.92); border: 1px solid var(--linha2); display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,.4); color: var(--texto); }
+  .heroi .topobotoes button.foco { box-shadow: 0 0 0 2px var(--rosa); }
+  .heroi .selos { position: absolute; left: 12px; bottom: 26px; display: flex; gap: 6px; }
+  .heroi .selos span { position: static; }
+  .folhaanuncio { position: relative; margin-top: -16px; background: var(--fundo); border-radius: 18px 18px 0 0; padding: 16px 16px 0; }
+  .folhaanuncio .marca-cl b { font-size: 12.5px; }
+  .folhaanuncio .marca-cl span { font-size: 11px; }
+  .folhaanuncio h1 { margin: 2px 0 0; font: 800 26px/1.1 "Segoe UI Variable Display", "Segoe UI", sans-serif; text-transform: uppercase; letter-spacing: .1px; color: var(--texto); }
+  .folhaanuncio .linhasub { color: var(--suave); font-size: 13px; margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+  .precogrande { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; }
+  .precogrande b { color: var(--rosa); font: 800 30px/1 "Segoe UI Variable Display", "Segoe UI", sans-serif; }
+  .precogrande span { font-size: 12.5px; font-weight: 700; color: var(--verde); background: rgba(46,230,168,.14); padding: 3px 7px; border-radius: 6px; }
+  .avista { color: var(--suave); font-size: 12.5px; margin-top: 4px; }
+  .titulosecao { font-weight: 800; font-size: 16px; margin: 20px 0 10px; display: flex; justify-content: space-between; align-items: baseline; }
+  .titulosecao small { font-size: 12px; color: var(--suave); font-weight: 600; }
+  .ficha { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--linha); border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; }
+  .ficha > div { background: var(--cartao); padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; }
+  .ficha .ic { width: 30px; height: 30px; border-radius: 9px; background: var(--rosa-suave); color: var(--rosa); display: grid; place-items: center; flex: none; }
+  .ficha .tx { flex: 1; min-width: 0; }
+  .ficha .tx span { display: block; font-size: 11px; color: var(--suave); font-weight: 600; }
+  .ficha .tx b { display: block; font-size: 14px; margin-top: 1px; color: var(--texto); }
+  .ficha .barrinha { width: 100%; margin-top: 5px; }
+  .sobre { background: var(--fundo2); border: 1px solid var(--linha); border-radius: 12px; padding: 11px 12px; color: var(--texto2); font-size: 13px; margin-top: 10px; }
+  .entrega { display: flex; gap: 10px; align-items: flex-start; background: var(--fundo2); border: 1px solid var(--linha); border-radius: 12px; padding: 11px 12px; }
+  .entrega .ic { color: var(--rosa); flex: none; margin-top: 1px; }
+  .entrega b { display: block; font-size: 14px; }
+  .entrega small { display: block; color: var(--texto2); font-size: 12.5px; margin-top: 3px; line-height: 1.35; }
+  .carrossel { display: flex; gap: 10px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 16px; }
+  .carrossel .card { width: 168px; flex: none; }
+  .carrossel .modelo { font-size: 13.5px; }
+  .carrossel .preco { font-size: 15px; }
+
+  .rodape { position: fixed; left: 0; right: 0; bottom: 0; z-index: 12; display: none; align-items: center; gap: 12px; padding: 10px 16px 14px; background: linear-gradient(180deg, rgba(26,15,28,.96), var(--fundo2)); backdrop-filter: blur(10px); box-shadow: 0 -1px 0 var(--linha), 0 -8px 24px rgba(0,0,0,.5); }
+  body.det .rodape { display: flex; }
+  .rodape .val small { display: block; font-size: 11px; color: var(--suave); font-weight: 600; }
+  .rodape .val b { color: var(--rosa); font: 800 20px/1.1 "Segoe UI Variable Display", "Segoe UI", sans-serif; }
+  .botao { flex: 1; height: 50px; border-radius: 13px; background: linear-gradient(180deg, #ff4d9e, var(--rosa2)); color: #fff; font-weight: 800; font-size: 16px; text-align: center; box-shadow: 0 4px 12px rgba(224,26,111,.4); }
+  .botao.foco { box-shadow: 0 0 0 2px var(--rosa), 0 4px 12px rgba(224,26,111,.55); filter: brightness(1.08); }
+  .botao.cinza { background: var(--cartao); color: var(--texto); box-shadow: none; border: 1px solid var(--linha); }
+  .botao.cinza.foco { border-color: var(--rosa); box-shadow: 0 0 0 2px var(--rosa); }
+
+  .veu { position: fixed; inset: 0; background: rgba(10,5,12,.65); z-index: 20; display: none; align-items: flex-end; }
+  body.conf .veu { display: flex; }
+  .folha { width: 100%; background: var(--fundo2); border-radius: 22px 22px 0 0; padding: 10px 16px 18px; animation: sobe .18s ease-out; border-top: 1px solid var(--linha2); }
+  @keyframes sobe { from { transform: translateY(40px); opacity: 0; } }
+  .folha .puxador { width: 40px; height: 5px; border-radius: 3px; background: var(--linha2); margin: 0 auto 12px; }
+  .folha h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; color: var(--texto); }
+  .resumo { display: flex; gap: 12px; align-items: center; padding: 8px 0 12px; border-bottom: 1px solid var(--linha); }
+  .resumo .mini { width: 96px; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; flex: none; background: #160b18; }
+  .resumo .mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .linhaconf { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--linha); }
+  .linhaconf span { color: var(--suave); }
+  .linhaconf b { text-align: right; color: var(--texto); }
+  .folha .acoes { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; margin-top: 16px; }
+  .linhaconf b.neg { color: var(--vermelho); }
+  .status { display: flex; gap: 10px; align-items: center; margin-top: 16px; padding: 12px; border-radius: 12px; background: var(--cartao); border: 1px solid var(--linha); font-size: 13.5px; font-weight: 600; color: var(--texto2); }
+  .status.erro { background: rgba(255,90,110,.12); border-color: rgba(255,90,110,.3); color: #ff9aa6; }
+  .status.ok { background: rgba(46,230,168,.12); border-color: rgba(46,230,168,.3); color: #7ff0d6; flex-direction: column; text-align: center; padding: 16px 12px; }
+  .status.ok b { font-size: 17px; }
+  .status .check { width: 46px; height: 46px; border-radius: 50%; background: var(--verde); display: grid; place-items: center; }
+  .girando { width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--linha2); border-top-color: var(--rosa); animation: gira .8s linear infinite; flex: none; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  .folha .aviso { background: var(--rosa-suave); border: 1px solid rgba(255,46,136,.3); border-radius: 12px; padding: 12px; margin-top: 14px; color: #ffc2de; font-size: 13.5px; }
+
+  .toast { position: fixed; left: 16px; right: 16px; bottom: 84px; background: var(--cartao2); border: 1px solid var(--linha2); color: var(--texto); border-radius: 12px; padding: 12px 14px; font-weight: 600; font-size: 13.5px; z-index: 30; opacity: 0; transform: translateY(10px); transition: .2s; pointer-events: none; box-shadow: 0 8px 24px rgba(0,0,0,.55); }
+  .toast.on { opacity: 1; transform: none; }
+
+  .chips button.foco, .barra .ordem.foco, .card.foco, .botao.foco { box-shadow: 0 0 0 2px var(--rosa); border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<div id="lista">
+  <div class="topo">
+    <div class="linha1">
+      <div class="logo">
+        <img class="marca-img" src="marca.svg" alt="" draggable="false">
+        <div><div class="nome">Leonida<em>Motors</em></div><small>All vehicles · Vice City</small></div>
+      </div>
+    </div>
+    <label class="busca">
+      <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="#b48aac" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="q" name="q" type="search" placeholder="Search make or model" autocomplete="off" spellcheck="false">
+    </label>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="barra">
+    <div class="total" id="contagem"></div>
+    <button class="ordem" id="ordem"></button>
+  </div>
+  <div class="grade" id="grade"></div>
+  <div class="creditos" id="creditos"></div>
+</div>
+
+<div id="anuncio"></div>
+<div class="rodape"><div class="val"><small>Cash price</small><b id="rodape-preco"></b></div><button class="botao" id="comprar">Buy</button></div>
+
+<div class="veu" id="veu"><div class="folha" id="folha"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="catalogo.js"></script>
+<script src="jogo.js" onerror="this.remove()"></script>
+<script>
+"use strict";
+const CARROS = window.CATALOGO || [];
+const POR_ID = Object.fromEntries(CARROS.map(c => [c.id, c]));
+
+/* ---- MUDANÇA 1: a foto agora vem do campo "foto" escrito pelo gerar_catalogo.py ---- */
+const arquivoFoto = c => c.foto;
+const ALGUMA_FOTO = CARROS.some(c => c.foto);
+/* --------------------------------------------------------------------------------- */
+
+const VIDA_MAX = Math.max(...CARROS.map(c => c.vidaKm));
+const LIMITE_BANCO = 2000000;
+const acimaDoLimite = it => it.preco > LIMITE_BANCO;
+
+const CLASSES = [
+  ["", "All"], ["Sports", "Sports"], ["Supercars", "Super"], ["Muscle Cars", "Muscle"],
+  ["Coupes", "Coupes"], ["Sedans", "Sedans"], ["SUVs", "SUVs"], ["Pickups", "Pickups"],
+  ["Vans", "Vans"], ["Bikes", "Bikes"],
+];
+const NOME_CLASSE = { Sports: "Sports", Supercars: "Super", "Muscle Cars": "Muscle", Coupes: "Coupe", Sedans: "Sedan", SUVs: "SUV", Pickups: "Pickup", Vans: "Van", Bikes: "Motorcycle" };
+const ORDENS = [["relevantes", "Most relevant"], ["menor", "Lowest price"], ["maior", "Highest price"], ["km", "Lowest mileage"]];
+const estado = { classe: "", busca: "", ordem: "relevantes" };
+const dinheiro = n => "$" + Math.round(n).toLocaleString("en-US");
+const MILHA = 0.621371;
+const km = n => Math.round(n * MILHA).toLocaleString("en-US") + " mi";
+const kmCurto = n => { const m = Math.round(n * MILHA); return m < 1000 ? String(m) : (m / 1000).toLocaleString("en-US", { maximumFractionDigits: m < 100000 ? 1 : 0 }) + "k"; };
+const sem = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const marcaDe = c => c.marca || (c.vidaKm ? "" : "Bicycle");
+const classeDe = c => c.classe === "Bikes" && !c.vidaKm ? "Bike" : (NOME_CLASSE[c.classe] || c.classe);
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+
+const ICONES = {
+  pino: `<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a7 7 0 0 0-7 7c0 5.2 7 12 7 12s7-6.8 7-12a7 7 0 0 0-7-7Zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Z"/></svg>`,
+  voltar: `<svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>`,
+  estrela: `<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4-4.9-4.4 6.5-.7Z"/></svg>`,
+  hodometro: `<svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/></svg>`,
+  motor: `<svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 9h3l1.5-2h5L16 9h2v3h2v4h-2v2h-4l-1.5 1.5h-4L7 18H5Z"/><path d="M2.5 12v3"/></svg>`,
+  vida: `<svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>`,
+  tipo: `<svg class="icone" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16.5V12l1.6-4.2A2 2 0 0 1 8.5 6.5h7a2 2 0 0 1 1.9 1.3L19 12v4.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-.8H8v.8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Zm2.2-5h9.6l-1.1-3a.7.7 0 0 0-.6-.4H8.9a.7.7 0 0 0-.6.4Z"/></svg>`,
+  selo: `<svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.4 3.2 8 7.5 9.5 4.3-1.5 7.5-5.1 7.5-9.5V6Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round"/></svg>`,
+  local: `<svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.5a7 7 0 0 0-14 0C5 14.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>`,
+  ok: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
+  ordem: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>`,
+  info: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>`,
+};
+
+function aleatorio(semente) {
+  let a = semente >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function embaralhar(lista, r) {
+  for (let i = lista.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [lista[i], lista[j]] = [lista[j], lista[i]];
+  }
+  return lista;
+}
+function relogio() {
+  const j = window.JOGO;
+  if (j && Number.isFinite(j.horas)) return { horas: Math.floor(j.horas), doJogo: true };
+  return { horas: Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 3600000), doJogo: false };
+}
+function recarregarRelogio(depois) {
+  const sc = document.createElement("script");
+  sc.src = "jogo.js?t=" + Date.now();
+  sc.onload = sc.onerror = () => {
+    sc.remove();
+    if (typeof depois === "function") depois();
+  };
+  document.head.appendChild(sc);
+}
+function jogoLigado() {
+  const j = window.JOGO;
+  return !!(j && j.plugin && Number.isFinite(j.atualizado) && Math.abs(Date.now() - j.atualizado) < 20000);
+}
+let RELEVANCIA = {};
+function atualizarEstoque() {
+  const rel = relogio();
+  const hoje = Math.floor(rel.horas / 24);
+  if (hoje !== dia) {
+    dia = hoje;
+    const r = aleatorio(hoje * 2654435761);
+    const ordem = embaralhar(CARROS.slice(), r).sort((a, b) => b.foto - a.foto);
+    RELEVANCIA = Object.fromEntries(ordem.map((c, i) => [c.id, i]));
+  }
+}
+let dia = -1;
+
+const PERFIS = {
+  Sedans:  { c: "M10 46V38q1-5 8-6l28-3 14-12q3-2 8-2h32q6 0 10 3l14 11 22 3q6 1 6 7v7q0 2-2 2H12q-2 0-2-2Z", v: ["M50 29l12-10q2-1 6-1h16v11Z", "M88 18h12q4 0 7 2l12 9H88Z"], r: [40, 124], rr: 10 },
+  Coupes:  { c: "M10 46v-7q1-5 8-6l32-3 16-12q3-2 8-2h24q6 0 12 5l18 10 18 2q6 1 6 7v6q0 2-2 2H12q-2 0-2-2Z", v: ["M56 30l12-10q2-1 6-1h24q4 0 8 3l14 9Z"], r: [40, 124], rr: 10 },
+  "Muscle Cars": { c: "M8 46v-9q1-4 8-5l24-1 16-12q3-2 8-2h22q5 0 9 4l11 10 40 2q7 1 7 6v7q0 2-2 2H10q-2 0-2-2Z", v: ["M46 31l12-11q2-1 6-1h22q3 0 6 3l9 9Z"], r: [36, 126], rr: 10 },
+  Sports:  { c: "M8 46v-5q1-4 8-5l36-3 20-11q4-2 10-2h18q8 0 16 6l14 8 18 2q6 1 6 6v4q0 2-2 2H10q-2 0-2-2Z", v: ["M60 33l14-9q3-1 8-1h18q6 0 12 4l12 6Z"], r: [38, 128], rr: 9 },
+  Supercars: { c: "M6 46v-4q2-4 12-5l42-3 20-9q4-2 12-2h12q8 1 18 7l18 6q14 2 16 7v3q0 2-2 2H8q-2 0-2-2Z", v: ["M68 34l14-7q3-1 10-1h12q6 1 13 5l9 4Z"], r: [36, 130], rr: 9 },
+  SUVs:    { c: "M8 46V30q0-4 4-5l12-1 8-14q2-3 8-3h66q6 0 10 4l12 13 18 3q7 1 7 7v12q0 2-2 2H10q-2 0-2-2Z", v: ["M30 24l7-12q1-2 5-2h20v14Z", "M66 10h24v14H66Z", "M94 10h12q4 0 7 3l9 11H94Z"], r: [38, 124], rr: 11 },
+  Pickups: { c: "M6 46V26h70l2-14q1-4 6-4h24q6 0 10 5l10 12 20 3q6 1 6 7v11q0 2-2 2H8q-2 0-2-2Z", v: ["M82 25l2-13q1-1 4-1h18q4 0 7 3l9 11Z"], r: [34, 128], rr: 11 },
+  Vans:    { c: "M6 46V10q0-5 6-5h106q6 0 10 5l12 16 8 2q6 2 6 8v10q0 2-2 2H8q-2 0-2-2Z", v: ["M112 9h8q4 0 6 3l10 14h-24Z", "M22 10h82v12H22Z"], r: [34, 128], rr: 10 },
+};
+function silhueta(carro) {
+  const cor = "#f6e4ef";
+  if (carro.classe === "Bikes") {
+    const roda = x => `<circle cx="${x}" cy="44" r="15" fill="none" stroke="#160b18" stroke-width="5.5"/><circle cx="${x}" cy="44" r="3.5" fill="#b48aac"/>`;
+    return `<svg viewBox="0 0 160 64">${roda(40)}${roda(120)}<path d="M40 44l24-22h34l22 22M64 22l16 22 18-22M60 16h12M94 14l6-2" fill="none" stroke="${cor}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  }
+  const p = PERFIS[carro.classe] || PERFIS.Sedans;
+  const vidro = p.v.map(d => `<path d="${d}" fill="#2a1535" opacity=".92"/>`).join("");
+  const rodas = p.r.map(x => `<circle cx="${x}" cy="48" r="${p.rr}" fill="#160b18"/><circle cx="${x}" cy="48" r="${p.rr * 0.45}" fill="#b48aac"/>`).join("");
+  return `<svg viewBox="0 0 160 64"><ellipse cx="80" cy="58" rx="74" ry="4" fill="#000" opacity=".35"/><path d="${p.c}" fill="${cor}"/>${vidro}
+    <rect x="146" y="35" width="7" height="3.5" rx="1.7" fill="#ffd166"/><rect x="8" y="35" width="5" height="3.5" rx="1.7" fill="#ff2e88"/>${rodas}</svg>`;
+}
+
+/* ---- MUDANÇA 2: usa o campo foto (pasta fotos/), sem fotos.js ---- */
+const imagem = (c, preguica = true) => c.foto
+  ? `<img src="fotos/${arquivoFoto(c)}" alt=""${preguica ? ' loading="lazy"' : ""} draggable="false">`
+  : `<div class="desenho">${silhueta(c)}</div>`;
+/* ------------------------------------------------------------- */
+
+const corVida = p => p >= 60 ? "var(--verde)" : p >= 30 ? "#f0a92b" : "var(--vermelho)";
+function stats(it) {
+  const c = it.carro;
+  const motor = !c.vidaKm ? `<div class="st"><div class="rot">ENGINE <b>—</b></div><div class="barrinha"></div></div>`
+    : `<div class="st"><div class="rot">ENGINE <b>${kmCurto(c.vidaKm)}</b></div><div class="barrinha"><i style="width:${100 * c.vidaKm / VIDA_MAX}%"></i></div></div>`;
+  return `<div class="stats"><div class="st"><div class="rot">MI <b>0</b></div><div class="barrinha"><i style="width:0%"></i></div></div>${motor}</div>`;
+}
+function selos(it) {
+  const c = it.carro;
+  let s = `<span class="selo-km">NEW</span>`;
+  return s;
+}
+const LIMITE_ETQ = { txt: "Over the limit", cor: "#ff9aa6", fundo: "rgba(255,90,110,.16)" };
+const etiqueta = s => `<span class="etq" style="color:${s.cor};background:${s.fundo}">${s.txt}</span>`;
+function cartao(it) {
+  const c = it.carro;
+  return `<div class="card" data-ir="#c/${c.id}" role="button" tabindex="0">
+    <div class="foto">${imagem(c)}${selos(it)}</div>
+    <div class="corpo">
+      <div class="marca-cl"><b>${esc(marcaDe(c))}</b><span>${classeDe(c)}</span></div>
+      <div class="modelo">${esc(c.nome)}</div>
+      ${stats(it)}
+      <div class="pe">${acimaDoLimite(it) ? etiqueta(LIMITE_ETQ) : `<span class="local">${ICONES.pino} Vice City</span>`}<span class="preco">${dinheiro(it.preco)}</span></div>
+    </div></div>`;
+}
+
+function itensVisiveis() {
+  const termo = sem(estado.busca.trim());
+  const itens = CARROS.map(c => ({ carro: c, preco: c.preco, usado: false })).filter(it =>
+    (estado.classe ? it.carro.classe === estado.classe : true) &&
+    (!termo || sem(it.carro.nome + " " + it.carro.marca + " " + classeDe(it.carro)).includes(termo)));
+  const o = estado.ordem;
+  const rel = it => (RELEVANCIA[it.carro.id] ?? 999) + (it.carro.classe === "Bikes" && !estado.classe ? 500 : 0);
+  itens.sort((a, b) =>
+    o === "menor" ? a.preco - b.preco :
+    o === "maior" ? b.preco - a.preco :
+    o === "km" ? (a.carro.vidaKm || 0) - (b.carro.vidaKm || 0) || a.preco - b.preco :
+    rel(a) - rel(b));
+  return itens;
+}
+
+function desenharLista() {
+  atualizarEstoque();
+  document.getElementById("chips").innerHTML = CLASSES.map(([id, nome]) =>
+    `<button data-classe="${id}" class="${estado.classe === id ? "on" : ""}">${nome}</button>`).join("");
+  document.getElementById("ordem").innerHTML = `<i>${ICONES.ordem}</i>${ORDENS.find(o => o[0] === estado.ordem)[1]}`;
+  const itens = itensVisiveis();
+  const n = itens.length;
+  document.getElementById("contagem").innerHTML = `${n} ${n === 1 ? "vehicle" : "vehicles"}<small>straight from the dealer</small>`;
+  const grade = document.getElementById("grade");
+  grade.className = "grade";
+  grade.innerHTML = n ? itens.map(cartao).join("")
+    : `<div class="vazio"><b>No vehicles found</b>Try another search or category.</div>`;
+  invalidarFocaveis();
+  garantirFoco();
+}
+
+let atual = null;
+let yLista = 0;
+function abrirAnuncio(item) {
+  const entrando = !document.body.classList.contains("det");
+  const outroCarro = !atual || atual.carro !== item.carro;
+  if (entrando) yLista = window.scrollY;
+  atual = item;
+  const c = item.carro;
+  const ficha = [
+    [ICONES.hodometro, "Mileage", "0 mi"],
+    [ICONES.vida, "Engine life", c.vidaKm ? "100%" : "no engine", c.vidaKm ? `<div class="barrinha"><i style="width:100%;background:var(--verde)"></i></div>` : ""],
+    [ICONES.motor, "Engine lasts", c.vidaKm ? "≈ " + km(c.vidaKm) : "—"],
+    [ICONES.tipo, "Category", classeDe(c)],
+    [ICONES.selo, "Make", esc(marcaDe(c) || "—")],
+    [ICONES.local, "Location", "Vice City"],
+  ];
+  const sobre = !c.vidaKm ? "No engine: mileage does not wear it out."
+    : `Brand new. This model's engine lasts about ${km(c.vidaKm)} on our odometer.`;
+  const parecidos = CARROS.map(x => ({ carro: x, preco: x.preco, usado: false }))
+    .filter(it => it.carro.classe === c.classe && it.carro.id !== c.id)
+    .sort((a, b) => Math.abs(a.preco - item.preco) - Math.abs(b.preco - item.preco)).slice(0, 6);
+  document.getElementById("anuncio").innerHTML = `
+    <div class="heroi">${imagem(c, false)}
+      <div class="topobotoes"><button data-acao="voltar" title="Back">${ICONES.voltar}</button></div>
+      <div class="selos">${selos(item)}</div></div>
+    <div class="folhaanuncio">
+      <div class="marca-cl"><b>${esc(marcaDe(c))}</b><span>${classeDe(c)}</span></div>
+      <h1>${esc(c.nome)}</h1>
+      <div class="linhasub">New · ${ICONES.pino} Vice City, Leonida</div>
+      <div class="precogrande"><b>${dinheiro(item.preco)}</b></div>
+      <div class="avista">Cash, charged to your bank account${jogoLigado() && window.JOGO.banco >= 0 ? ` (balance: ${dinheiro(window.JOGO.banco)})` : ""}.</div>
+      ${acimaDoLimite(item) ? `<div class="limite">${ICONES.info}<span>Above the game's bank limit (${dinheiro(LIMITE_BANCO)}). You can view the listing but not buy it.</span></div>` : ""}
+      <div class="titulosecao">Specifications</div>
+      <div class="ficha">${ficha.map(([ic, rot, val, extra]) => `<div><span class="ic">${ic}</span><span class="tx"><span>${rot}</span><b>${val}</b>${extra || ""}</span></div>`).join("")}</div>
+      <div class="sobre">${sobre}</div>
+      <div class="titulosecao">Delivery</div>
+      <div class="entrega"><span class="ic">${ICONES.local}</span><div><b>Parked wherever you are</b>
+        <small>Buy on foot and outdoors: the car arrives parked in front of you. Then drive it to Jason's or Lucia's garage or the storage and the game registers it as yours (with the registration fee). If all spots are full the garage won't take it: free one up first.</small></div></div>
+      ${parecidos.length ? `<div class="titulosecao">See also <small>${classeDe(c)}</small></div>
+      <div class="carrossel">${parecidos.map(cartao).join("")}</div>` : ""}
+    </div>`;
+  document.getElementById("rodape-preco").textContent = dinheiro(item.preco);
+  const botao = document.getElementById("comprar");
+  botao.disabled = acimaDoLimite(item);
+  botao.textContent = acimaDoLimite(item) ? "Over the bank limit" : "Buy";
+  if (entrando) document.body.classList.add("det");
+  if (entrando || outroCarro) window.scrollTo(0, 0);
+  invalidarFocaveis();
+  garantirFoco();
+}
+
+function abrirConfirmacao() {
+  const c = atual.carro, j = window.JOGO || {};
+  const ligado = jogoLigado(), saldo = ligado && j.banco >= 0 ? j.banco : null;
+  const falta = saldo !== null && saldo < atual.preco;
+  const bloqueio = !ligado ? "The store is not connected to the game right now: the Concessionaria plugin must be running in the game. Nothing will be charged."
+    : j.esperando ? `Your ${esc(j.esperando)} is still waiting for you. Get in it before buying another car.`
+    : falta ? `Not enough money: you need ${dinheiro(atual.preco - saldo)} more.` : "";
+  document.getElementById("folha").innerHTML = `<div class="puxador"></div>
+    <h3>Confirm purchase</h3>
+    <div class="resumo"><div class="mini">${imagem(c, false)}</div>
+      <div style="min-width:0"><div class="marca-cl"><b>${esc(marcaDe(c))}</b></div><div class="modelo">${esc(c.nome)}</div>
+      <div class="local">New</div></div></div>
+    <div class="linhaconf"><span>Price</span><b style="color:var(--rosa)">${dinheiro(atual.preco)}</b></div>
+    <div class="linhaconf"><span>Payment</span><b>Cash, bank account</b></div>
+    <div class="linhaconf"><span>Bank balance</span><b id="conf-saldo" class="${falta ? "neg" : ""}">${saldo === null ? "—" : dinheiro(saldo)}</b></div>
+    <div class="linhaconf"><span>Delivery</span><b>Parked in front of you</b></div>
+    ${bloqueio ? `<div class="aviso">${bloqueio}</div>` : ""}
+    <div class="acoes"><button class="botao cinza" data-acao="voltar">Cancel</button><button class="botao" data-acao="confirmar" ${bloqueio ? "disabled" : ""}>Confirm purchase</button></div>`;
+  document.getElementById("toast").classList.remove("on");
+  document.body.classList.add("conf");
+  invalidarFocaveis();
+  garantirFoco();
+}
+
+let pedido = null;
+function mostrarStatus(tipo, msg) {
+  const folha = document.getElementById("folha");
+  folha.querySelectorAll(".acoes, .aviso, .status").forEach(e => e.remove());
+  const icone = tipo === "ok" ? `<span class="check">${ICONES.ok.replace(/width="11" height="11"/, 'width="24" height="24"')}</span><b>Purchase complete!</b>`
+    : tipo === "espera" ? `<span class="girando"></span>` : "";
+  folha.insertAdjacentHTML("beforeend", `<div class="status ${tipo}">${icone}<span>${esc(msg)}</span></div>` +
+    (tipo === "espera" ? "" : `<div class="acoes" style="grid-template-columns:1fr"><button class="botao" data-acao="voltar">Ok</button></div>`));
+  invalidarFocaveis();
+  garantirFoco();
+}
+function confirmar() {
+  if (pedido) return;
+  const wv = window.chrome && window.chrome.webview;
+  if (!wv || !jogoLigado()) { mostrarStatus("erro", "Open the store from the phone in the game to buy. Nothing was charged."); return; }
+  const it = atual, c = it.carro;
+  const id = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+  const nome = `${marcaDe(c)} ${c.nome}`.trim().replace(/[|\u0000-\u001f]/g, " ");
+  pedido = { id, item: it, inicio: Date.now(), recebido: false };
+  wv.postMessage(["autovice", 1, id, c.id, it.preco, 0, "", nome].join("|"));
+  mostrarStatus("espera", "Sending the order to the game…");
+  setTimeout(lerResposta, 400);
+}
+function lerResposta() {
+  const sc = document.createElement("script");
+  sc.src = "resposta.js?t=" + Date.now();
+  sc.onload = sc.onerror = () => { sc.remove(); tratarResposta(window.AUTOVICE_RESPOSTA); };
+  document.head.appendChild(sc);
+}
+function tratarResposta(r) {
+  const p = pedido;
+  if (!p) return;
+  const aberta = document.body.classList.contains("conf");
+  if (r && r.id === p.id && r.estado !== "processando") {
+    pedido = null;
+    if (r.estado === "ok") compraFeita(p.item, r);
+    if (aberta) mostrarStatus(r.estado === "ok" ? "ok" : "erro", r.msg);
+    else aviso(r.msg, 6000);
+    return;
+  }
+  if (r && r.id === p.id && !p.recebido) {
+    p.recebido = true;
+    if (aberta) mostrarStatus("espera", r.msg);
+  }
+  if (Date.now() - p.inicio > (p.recebido ? 60000 : 15000)) {
+    pedido = null;
+    const msg = p.recebido ? "The game did not finish the purchase in time. Check your bank balance before trying again."
+      : "The game did not receive the order (is the Concessionaria plugin running?). Nothing was charged.";
+    if (aberta) mostrarStatus("erro", msg); else aviso(msg, 6000);
+    return;
+  }
+  setTimeout(lerResposta, 500);
+}
+function compraFeita(it, r) {
+  if (window.JOGO && r.banco >= 0) window.JOGO.banco = r.banco;
+  const linhaSaldo = document.getElementById("conf-saldo");
+  if (linhaSaldo && r.banco >= 0) linhaSaldo.textContent = dinheiro(r.banco);
+  if (window.JOGO) window.JOGO.esperando = `${marcaDe(it.carro)} ${it.carro.nome}`.trim();
+  recarregarRelogio();
+}
+
+function rota() {
+  const h = location.hash.slice(1).split("/");
+  document.body.classList.remove("conf");
+  const novo = h[0] === "c" && POR_ID[h[1]];
+  if (novo) {
+    const item = { carro: POR_ID[h[1]], preco: POR_ID[h[1]].preco, usado: false };
+    abrirAnuncio(item);
+    if (h[2] === "comprar" && !acimaDoLimite(item)) {
+      if (pedido) { document.body.classList.add("conf"); }
+      else recarregarRelogio(() => { if (location.hash.endsWith("/comprar") && atual === item) abrirConfirmacao(); });
+    }
+  } else {
+    atual = null;
+    if (document.body.classList.contains("det")) {
+      document.body.classList.remove("det");
+      desenharLista();
+      window.scrollTo(0, yLista);
+    }
+  }
+  invalidarFocaveis();
+  garantirFoco();
+}
+window.addEventListener("hashchange", rota);
+
+let toastAte = 0;
+function aviso(txt, ms = 2600) {
+  const t = document.getElementById("toast");
+  t.textContent = txt;
+  t.classList.add("on");
+  clearTimeout(toastAte);
+  toastAte = setTimeout(() => t.classList.remove("on"), ms);
+}
+
+document.addEventListener("click", e => {
+  const card = e.target.closest("[data-ir]");
+  if (card) { location.hash = card.dataset.ir; return; }
+  const alvo = e.target.closest("button");
+  if (!alvo) return;
+  if (alvo.dataset.classe !== undefined) { estado.classe = alvo.dataset.classe; desenharLista(); return; }
+  switch (alvo.dataset.acao || alvo.id) {
+    case "ordem": {
+      estado.ordem = ORDENS[(ORDENS.findIndex(o => o[0] === estado.ordem) + 1) % ORDENS.length][0];
+      desenharLista();
+      break;
+    }
+    case "voltar": history.back(); break;
+    case "comprar":
+      if (atual && acimaDoLimite(atual)) break;
+      location.hash = location.hash.split("/").slice(0, 2).join("/") + "/comprar";
+      break;
+    case "confirmar": confirmar(); break;
+  }
+});
+document.getElementById("veu").addEventListener("click", e => { if (e.target.id === "veu") history.back(); });
+document.getElementById("q").addEventListener("input", e => { estado.busca = e.target.value; desenharLista(); });
+
+window.addEventListener("larp-app-aberto", recarregarRelogio);
+setInterval(() => { if (!document.hidden) recarregarRelogio(); }, 30000);
+
+// ============================================================
+// GAMEPAD SUPPORT
+// ============================================================
+let focoAtual = null;
+let gpAnterior = {};
+let gpUltimaAcao = 0;
+let focaveisCache = null;
+let gpLoopId = null;
+let gpLigado = false;
+let gpUltimoTick = 0;
+let gpDigitando = false;
+const GP_INTERVALO = 33;
+const GP_REPETE = 180;
+
+function invalidarFocaveis() { focaveisCache = null; }
+
+function estaDigitando() {
+  const ae = document.activeElement;
+  return !!ae && (ae.id === "q" || ae.tagName === "INPUT" || ae.tagName === "TEXTAREA");
+}
+
+function atualizarModoDigitacao() {
+  const antes = gpDigitando;
+  gpDigitando = estaDigitando();
+  if (gpDigitando && !antes) {
+    pararGamepad();
+  } else if (!gpDigitando && antes) {
+    if (!document.hidden) iniciarGamepad();
+  }
+}
+
+function listaFocaveis() {
+  if (focaveisCache) return focaveisCache;
+  let sel;
+  if (document.body.classList.contains("conf")) {
+    sel = "#folha button, .veu button";
+  } else if (document.body.classList.contains("det")) {
+    sel = "#anuncio button, #comprar, .rodape button, .heroi button";
+  } else {
+    sel = ".card, .chips button, .barra .ordem";
+  }
+  const arr = [...document.querySelectorAll(sel)].filter(el => {
+    if (!el || el.disabled) return false;
+    const r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return false;
+    const cs = getComputedStyle(el);
+    return cs.display !== "none" && cs.visibility !== "hidden" && cs.opacity !== "0";
+  });
+  focaveisCache = arr;
+  return arr;
+}
+
+function focar(el) {
+  if (focoAtual && focoAtual !== el) focoAtual.classList.remove("foco");
+  focoAtual = el;
+  if (focoAtual) {
+    focoAtual.classList.add("foco");
+    try { focoAtual.scrollIntoView({ block: "center", behavior: "smooth" }); } catch {}
+  }
+}
+
+function limparFoco() {
+  if (focoAtual) focoAtual.classList.remove("foco");
+  focoAtual = null;
+}
+
+function moverFoco2D(dx, dy) {
+  const lista = listaFocaveis();
+  if (!lista.length) return;
+  if (!focoAtual || !lista.includes(focoAtual)) { focar(lista[0]); return; }
+  const r0 = focoAtual.getBoundingClientRect();
+  const cx0 = r0.left + r0.width / 2, cy0 = r0.top + r0.height / 2;
+  let melhor = null, melhorScore = Infinity;
+  for (const el of lista) {
+    if (el === focoAtual) continue;
+    const r = el.getBoundingClientRect();
+    const ddx = (r.left + r.width / 2) - cx0;
+    const ddy = (r.top + r.height / 2) - cy0;
+    if (dx && Math.sign(ddx) !== Math.sign(dx)) continue;
+    if (dy && Math.sign(ddy) !== Math.sign(dy)) continue;
+    if (dx && Math.abs(ddx) < 4) continue;
+    if (dy && Math.abs(ddy) < 4) continue;
+    const ort = dx ? Math.abs(ddy) : Math.abs(ddx);
+    const alvo = dx ? Math.abs(ddx) : Math.abs(ddy);
+    const score = alvo + ort * 3;
+    if (score < melhorScore) { melhorScore = score; melhor = el; }
+  }
+  if (melhor) focar(melhor);
+}
+
+function clicarFoco() {
+  if (!focoAtual) return;
+  if (focoAtual.tagName === "INPUT") { focoAtual.focus(); return; }
+  focoAtual.click();
+}
+
+function voltarDetalhe() {
+  if (gpDigitando) return false;
+  if (document.body.classList.contains("conf")) {
+    document.body.classList.remove("conf");
+    invalidarFocaveis();
+    garantirFoco();
+    return true;
+  }
+  if (document.body.classList.contains("det")) {
+    history.back();
+    return true;
+  }
+  return false;
+}
+
+function gpTick() {
+  if (gpDigitando) return;
+  const gps = navigator.getGamepads ? navigator.getGamepads() : [];
+  const agora = performance.now();
+  for (const gp of gps) {
+    if (!gp || !gp.connected) continue;
+    const b = gp.buttons;
+    const p = i => !!(b[i] && b[i].pressed);
+    const cima = p(12), baixo = p(13), esq = p(14), dir = p(15);
+    const a = p(0), bb = p(1);
+    const dispara = (atual, ant) => atual && !ant;
+    if (agora - gpUltimaAcao > GP_REPETE) {
+      if (cima) { moverFoco2D(0, -1); gpUltimaAcao = agora; }
+      else if (baixo) { moverFoco2D(0, 1); gpUltimaAcao = agora; }
+      else if (esq) { moverFoco2D(-1, 0); gpUltimaAcao = agora; }
+      else if (dir) { moverFoco2D(1, 0); gpUltimaAcao = agora; }
+    }
+    if (dispara(a, gpAnterior.a)) clicarFoco();
+    if (dispara(bb, gpAnterior.bb)) voltarDetalhe();
+    gpAnterior = { cima, baixo, esq, dir, a, bb };
+  }
+}
+
+function gpLoop(ts) {
+  if (!gpLigado) return;
+  if (ts - gpUltimoTick >= GP_INTERVALO) {
+    gpUltimoTick = ts;
+    gpTick();
+  }
+  gpLoopId = requestAnimationFrame(gpLoop);
+}
+
+function iniciarGamepad() {
+  if (gpLigado) return;
+  if (!navigator.getGamepads) return;
+  if (gpDigitando) return;
+  gpLigado = true;
+  gpUltimoTick = 0;
+  gpLoopId = requestAnimationFrame(gpLoop);
+}
+
+function pararGamepad() {
+  gpLigado = false;
+  if (gpLoopId) { cancelAnimationFrame(gpLoopId); gpLoopId = null; }
+}
+
+function atualizarGamepadPorVisibilidade() {
+  if (document.hidden) pararGamepad();
+  else if (!gpDigitando) iniciarGamepad();
+}
+document.addEventListener("visibilitychange", atualizarGamepadPorVisibilidade);
+window.addEventListener("larp-app-aberto", () => { invalidarFocaveis(); atualizarGamepadPorVisibilidade(); });
+window.addEventListener("pagehide", pararGamepad);
+window.addEventListener("beforeunload", pararGamepad);
+
+document.getElementById("q").addEventListener("focus", atualizarModoDigitacao);
+document.getElementById("q").addEventListener("blur", () => { setTimeout(atualizarModoDigitacao, 0); });
+
+atualizarGamepadPorVisibilidade();
+
+window.addEventListener("gamepadconnected", e => {
+  console.log("Gamepad connected:", e.gamepad.id);
+  if (!document.hidden && !gpDigitando) iniciarGamepad();
+});
+
+function garantirFoco() {
+  const lista = listaFocaveis();
+  if (!lista.length) { limparFoco(); return; }
+  if (!focoAtual || !lista.includes(focoAtual)) focar(lista[0]);
+}
+
+document.getElementById("creditos").textContent = ALGUMA_FOTO ? "Photos: GTA Wiki · GTA VI © Rockstar Games"
+  : "Car photos: run DOWNLOAD-PHOTOS.cmd from the mod package · GTA VI © Rockstar Games";
+desenharLista();
+if (location.hash) history.replaceState(null, "", location.pathname);
+</script>
+</body>
+</html>
