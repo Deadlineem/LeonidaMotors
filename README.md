@@ -43,7 +43,7 @@ The **Odometer** comes with it, because the car mileage belongs to it:
 
 ## Requirements
 
-- **GTA VI 1.0.2.1 on PC** through VODKA (Americas Launcher, VODKA launcher) or larp. The mod's addresses are for that version: on another game version the app does not show up (the log says so). Checked up to **VODKA 0.7.7**.
+- VODKA (Americas Launcher, VODKA launcher) or larp. The mod's addresses are for that version: on another game version the app does not show up (the log says so). Checked up to **VODKA 0.7.7**.
 - **WebView2 Runtime** (included in Windows 11; on Windows 10 install "Microsoft Edge WebView2").
 - **ViceHook** (the plugin base) is included in the package.
 - **Python 3** (optional): needed only to fetch the car photos with `Fetch-Fotos.py`. Without it, the store shows drawings instead of photos.
