@@ -1,8 +1,8 @@
-# AUTOVICE — Car Dealership on the In-Game Phone + Odometer
+# Leonida Motors — Car Dealership on the In-Game Phone + Odometer
 
 **English version (miles)** · Version 2026-12-21
 
-> AUTOVICE is an app on the game's own phone: a car store with the 172 models the game lets you keep in a garage.
+> Leonida Motors is an app on the game's own phone: a car store with the 172 models the game lets you keep in a garage.
 
 ---
 
@@ -12,7 +12,7 @@
 - **Store logo is now `logo.png`** (replaces `marca.svg`).
 - **Fixed: the app did not show up on some players' phones.** Causes found and fixed:
   - The phone was only turned on by environment variables, and a launcher opened before the install did not see them. The DLL now also turns on through `mods\larp_phone_web.txt`, which the installer writes.
-  - The new Americas Launcher uses an extra mods folder (`LARP_MODS_DIR`, usually `%LOCALAPPDATA%\larp\mods`) that VODKA reads **before** `mods\`. An old `larp_phone_web.dll` there hid ours. The installer now replaces that one too (the old one goes to `autovice-backup\`).
+  - The new Americas Launcher uses an extra mods folder (`LARP_MODS_DIR`, usually `%LOCALAPPDATA%\larp\mods`) that VODKA reads **before** `mods\`. An old `larp_phone_web.dll` there hid ours. The installer now replaces that one too (the old one goes to `Leonida Motors-backup\`).
   - The installer only looked at the VODKA built by the Americas Launcher. It now also finds the release downloaded by the launcher, the linked copy and the VODKA launcher's copy, and installs into all of them.
   - When ViceHook was in the launcher's mods folder (for example, installed with Kerosene), the store and the plugin used different folders and the purchase never arrived. They now use the same one.
 - The phone log (`logs\larp-phone-web.log`) now says why the app stayed off.
@@ -23,7 +23,7 @@
 
 ## What it is
 
-AUTOVice is an app on the game's own phone: a car store with the 172 models the game lets you keep in a garage.
+Leonida Motors is an app on the game's own phone: a car store with the 172 models the game lets you keep in a garage.
 
 - **New and used cars.** Used listings come and go with the game clock, and a good price sells faster.
 - Each listing shows the **price**, the **mileage**, the **engine life** and the **market average**, with a badge (Great price, Good price, Fair price, Above market).
@@ -34,7 +34,7 @@ The **Odometer** comes with it, because the car mileage belongs to it:
 
 - Under the radar it shows `ODO 12,345 mi` and the engine life (`engine 85%`). Vehicles without an engine show the trip instead.
 - Your own cars keep their mileage between sessions.
-- A used car bought on AUTOVice starts at the listing's mileage, and a new one starts at 0.
+- A used car bought on Leonida Motors starts at the listing's mileage, and a new one starts at 0.
 - Street cars come with used mileage that fits the car.
 - Engines wear out. After 60% of their life they lose power. At the game's workshop, a repair gives engine life back and an engine upgrade makes it new. The ODO never goes back.
 - Inside, everything is stored in km (1 mi = 1.609 km). The English version only shows miles.
@@ -54,7 +54,7 @@ The **Odometer** comes with it, because the car mileage belongs to it:
 
 1. Close the game.
 2. Extract the `.rar` anywhere.
-3. Double-click **`INSTALL.cmd`** (in this `AUTOVice-English` folder).
+3. Double-click **`INSTALL.cmd`** (in this `Leonida Motors-English` folder).
    - It finds VODKA from the Americas Launcher (built or downloaded release, and a linked copy) and from the VODKA launcher by itself, and installs into every one it finds. The list is shown on screen.
    - If it finds none, it asks for the folder with `vodka.exe` (or `larp.exe`).
 4. At the end it runs `Fetch-Fotos.py` (already copied into `concessionaria\`) to fetch the car photos if they are not there yet. If Python is not installed, it warns and continues — the store just shows drawings.
@@ -68,7 +68,7 @@ The **Odometer** comes with it, because the car mileage belongs to it:
 - Enables the phone through `mods\larp_phone_web.txt` (`apps=concessionaria,...`) and also with the user variables `LARP_PHONE_WEB=1` and `LARP_PHONE_APPS` (adds `concessionaria` to the list and keeps the other apps you already had)
 - Runs `concessionaria\Fetch-Fotos.py` once per install to fetch the car photos into `concessionaria\fotos\` (skipped if `fotos\fotos.js` already exists, or if you pass `-SemPerguntas`)
 - If the launcher's extra mods folder (`LARP_MODS_DIR`) has another `larp_phone_web.dll`, replaces it with this one; if it has ViceHook, the plugins go next to it
-- If any of these files already existed and was different, the old one goes to `autovice-backup\`
+- If any of these files already existed and was different, the old one goes to `Leonida Motors-backup\`
 
 If you already use ViceHook, the installer uses yours and puts the plugins next to it. It also works together with **Corre** (drug-dealing mod), which uses the same phone.
 
