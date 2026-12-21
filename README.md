@@ -78,7 +78,7 @@ If you already use ViceHook, the installer uses yours and puts the plugins next 
 
 The car photos are Rockstar images published on the GTA Wiki, so they are **not** in the package. Without them the store shows a drawing of each car.
 
-The installer fetches them automatically: it copies `Fetch-Fotos.py` and `gtabase-vehicles.json` into `concessionaria\` and runs the script from there (it downloads about 9 MB, 168 cars, and writes the credits to `concessionaria\fotos\CREDITOS.txt`). It only runs when `concessionaria\fotos\fotos.js` is missing, so you can re-run it any time by deleting that folder and running the installer again.
+The installer fetches them automatically: it copies `Fetch-Fotos.py` and `gtabase-vehicles.json` into `concessionaria\` and runs the script from there (it downloads about 9 MB, 168 cars, and writes the credits to `concessionaria\fotos\CREDITOS.txt`). You can re-run it any time by deleting the `fotos` folder and running the installer again.
 
 To skip the photo download during install, run:
 
