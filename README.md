@@ -49,12 +49,15 @@ The **Odometer** comes with it, because the car mileage belongs to it:
 - **Python 3** (optional): needed only to fetch the car photos with `Fetch-Fotos.py`. Without it, the store shows drawings instead of photos.
 
 ---
+## Download
+
+1. Download the project by clicking the `Code` button and clicking `Download ZIP`
 
 ## Install
 
-1. Close the game.
-2. Extract the `.rar` anywhere.
-3. Double-click **`INSTALL.cmd`** (in this `Leonida Motors-English` folder).
+1. Close the game
+2. Extract the `.zip` anywhere.
+3. Double-click **`INSTALL.cmd`** (in the `AUTOVice-English` folder).
    - It finds VODKA from the Americas Launcher (built or downloaded release, and a linked copy) and from the VODKA launcher by itself, and installs into every one it finds. The list is shown on screen.
    - If it finds none, it asks for the folder with `vodka.exe` (or `larp.exe`).
 4. At the end it runs `Fetch-Fotos.py` (already copied into `concessionaria\`) to fetch the car photos if they are not there yet. If Python is not installed, it warns and continues — the store just shows drawings.
