@@ -2,25 +2,6 @@
 
 **English version (miles)** · Version 2026-12-21
 
-> Leonida Motors is an app on the game's own phone: a car store with the 172 models the game lets you keep in a garage.
-
----
-
-## What's new in this version
-
-- **Car photos are now fetched by `Fetch-Fotos.py`.** The installer copies `Fetch-Fotos.py` and `gtabase-vehicles.json` into `concessionaria\` and runs the script from there (with the game closed). If the photos are already present (`concessionaria\fotos\fotos.js`), it skips. No more `DOWNLOAD-PHOTOS.cmd` or the GTA Wiki prompt.
-- **Store logo is now `logo.png`** (replaces `marca.svg`).
-- **Fixed: the app did not show up on some players' phones.** Causes found and fixed:
-  - The phone was only turned on by environment variables, and a launcher opened before the install did not see them. The DLL now also turns on through `mods\larp_phone_web.txt`, which the installer writes.
-  - The new Americas Launcher uses an extra mods folder (`LARP_MODS_DIR`, usually `%LOCALAPPDATA%\larp\mods`) that VODKA reads **before** `mods\`. An old `larp_phone_web.dll` there hid ours. The installer now replaces that one too (the old one goes to `Leonida Motors-backup\`).
-  - The installer only looked at the VODKA built by the Americas Launcher. It now also finds the release downloaded by the launcher, the linked copy and the VODKA launcher's copy, and installs into all of them.
-  - When ViceHook was in the launcher's mods folder (for example, installed with Kerosene), the store and the plugin used different folders and the purchase never arrived. They now use the same one.
-- The phone log (`logs\larp-phone-web.log`) now says why the app stayed off.
-- Checked with VODKA 0.7.7.
-- **Already have the 2026-12-17 version?** Just run `INSTALL.cmd` over it. Purchases and mileage stay.
-
----
-
 ## What it is
 
 Leonida Motors is an app on the game's own phone: a car store with the 172 models the game lets you keep in a garage.
